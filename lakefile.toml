@@ -1,0 +1,6 @@
+name = "coexp"
+version = "0.1.0"
+defaultTargets = ["Coexp"]
+
+[[lean_lib]]
+name = "Coexp"
