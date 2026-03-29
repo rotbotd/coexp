@@ -153,4 +153,29 @@ open HasCoexponentials
 
 notation:60 A " \\ " C => HasCoexponentials.coexp A C
 
+/-- Restriction products (lax products in a restriction category).
+    Unlike categorical products, pairing only works when
+    both morphisms have the same restriction (domain of definedness).
+
+    This is the key structural difference that prevents collapse:
+    the classical collapse proof requires unrestricted pairing. -/
+class HasRestrictionProducts (Obj : Type u) [RestrictionCategory Obj] where
+  rprod : Obj → Obj → Obj
+  rfst : {A B : Obj} → rprod A B ⟶ A
+  rsnd : {A B : Obj} → rprod A B ⟶ B
+  /-- Pairing requires equal restrictions: R(f) = R(g) -/
+  rpair : {A B C : Obj} → (f : C ⟶ A) → (g : C ⟶ B) →
+    R(f) = R(g) → (C ⟶ rprod A B)
+  rpair_fst : {A B C : Obj} → (f : C ⟶ A) → (g : C ⟶ B) →
+    (h : R(f) = R(g)) → ((rpair f g h) ≫ rfst) = f
+  rpair_snd : {A B C : Obj} → (f : C ⟶ A) → (g : C ⟶ B) →
+    (h : R(f) = R(g)) → ((rpair f g h) ≫ rsnd) = g
+  /-- Projections are total -/
+  rfst_total : {A B : Obj} → IsTotal (rfst : rprod A B ⟶ A)
+  rsnd_total : {A B : Obj} → IsTotal (rsnd : rprod A B ⟶ B)
+
+open HasRestrictionProducts
+
+notation:70 A " ⊗ᵣ " B => HasRestrictionProducts.rprod A B
+
 end Coexp
